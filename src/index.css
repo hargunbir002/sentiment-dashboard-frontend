@@ -1,0 +1,497 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap");
+@import "tailwindcss";
+
+/*
+  THEMES
+  Three themes share one set of colour variables. The default values below are the
+  "Midnight" (dark) theme. :root[data-theme="light"] (Daylight) and
+  :root[data-theme="formal"] (Executive) override them further down, so every
+  component re-colours without any change to its markup.
+  In the palette, slate-50 is the subtlest tint and slate-900 the strongest text colour.
+*/
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, sans-serif;
+
+  --color-surface: #11152b;
+  --color-field: rgba(0, 0, 0, 0.25);
+
+  --color-slate-50: #151a35;
+  --color-slate-100: #1b2142;
+  --color-slate-200: #283058;
+  --color-slate-300: #3a4375;
+  --color-slate-400: #6f78a6;
+  --color-slate-500: #8f98c4;
+  --color-slate-600: #adb4da;
+  --color-slate-700: #c6cbea;
+  --color-slate-800: #dde0f6;
+  --color-slate-900: #eef0ff;
+
+  --color-indigo-50: #1b1f4d;
+  --color-indigo-100: #232865;
+  --color-indigo-200: #353c91;
+  --color-indigo-300: #5961c9;
+  --color-indigo-400: #8890ff;
+  --color-indigo-500: #7078ff;
+  --color-indigo-600: #a3adff;
+  --color-indigo-700: #bcc4ff;
+  --color-indigo-900: #e2e6ff;
+
+  --color-violet-50: #251b52;
+  --color-violet-200: #4a3a99;
+  --color-violet-500: #9a7bff;
+  --color-violet-600: #b39bff;
+
+  --color-emerald-50: #0e2d2a;
+  --color-emerald-200: #1f5c4d;
+  --color-emerald-500: #3ddc97;
+  --color-emerald-600: #4ee3a4;
+  --color-emerald-700: #7aedbd;
+
+  --color-rose-50: #381523;
+  --color-rose-200: #6e2438;
+  --color-rose-500: #ff6f8c;
+  --color-rose-600: #ff8aa1;
+  --color-rose-700: #ffa9ba;
+
+  --color-amber-50: #33260c;
+  --color-amber-400: #fbbf24;
+  --color-amber-600: #fbbf24;
+  --color-amber-800: #fcd34d;
+}
+
+/* ---------- Midnight (default) ---------- */
+:root {
+  color-scheme: dark;
+  --app-bg: #0a0d1c;
+  --bg-glow-1: rgba(112, 120, 255, 0.2);
+  --bg-glow-2: rgba(56, 189, 248, 0.11);
+  --bg-wash: linear-gradient(180deg, transparent, transparent);
+  --glass-top: rgba(27, 33, 66, 0.62);
+  --glass-bottom: rgba(17, 21, 43, 0.62);
+  --glass-border: rgba(150, 160, 255, 0.1);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  --glass-blur: 14px;
+  --glow-rgb: 150, 160, 255;
+  --brand-from: #5456f0;
+  --brand-to: #8b5cf6;
+  --scroll-thumb: #283058;
+  --scroll-edge: #0a0d1c;
+  --selection: rgba(112, 120, 255, 0.45);
+  --focus: #8890ff;
+  --chart-grid: rgba(143, 152, 196, 0.16);
+  --chart-axis: #8f98c4;
+  --chart-cursor: rgba(150, 160, 255, 0.07);
+  --tip-bg: rgba(17, 21, 43, 0.92);
+  --tip-border: rgba(150, 160, 255, 0.25);
+  --tip-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+  --tip-text: #eef0ff;
+  --sent-pos: #3ddc97;
+  --sent-neg: #ff6f8c;
+  --sent-neu: #9aa4d4;
+  --chart-accent: #8890ff;
+  --cur-rgb: 150, 160, 255;
+  --cur-dot: #ffffff;
+  --cur-dot-glow: rgba(150, 160, 255, 0.9);
+  --cur-lens: rgba(176, 186, 255, 0.7);
+  --spark-palette: "61,220,151|255,111,140|136,144,255|90,215,255";
+}
+
+/* ---------- Daylight (light) ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-surface: #ffffff;
+  --color-field: #ffffff;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-900: #312e81;
+
+  --color-violet-50: #f5f3ff;
+  --color-violet-200: #ddd6fe;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+
+  --color-rose-50: #fff1f2;
+  --color-rose-200: #fecdd3;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+
+  --color-amber-50: #fffbeb;
+  --color-amber-400: #fbbf24;
+  --color-amber-600: #d97706;
+  --color-amber-800: #92400e;
+
+  --app-bg: #f6f7fb;
+  --bg-glow-1: rgba(99, 102, 241, 0.13);
+  --bg-glow-2: rgba(139, 92, 246, 0.08);
+  --bg-wash: linear-gradient(180deg, #ffffff 0%, transparent 420px);
+  --glass-top: rgba(255, 255, 255, 0.95);
+  --glass-bottom: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 28px -16px rgba(79, 70, 229, 0.14);
+  --glass-blur: 8px;
+  --glow-rgb: 99, 102, 241;
+  --brand-from: #4f46e5;
+  --brand-to: #7c3aed;
+  --scroll-thumb: #cbd5e1;
+  --scroll-edge: #f6f7fb;
+  --selection: rgba(99, 102, 241, 0.2);
+  --focus: #6366f1;
+  --chart-grid: #e8ebf3;
+  --chart-axis: #64748b;
+  --chart-cursor: rgba(99, 102, 241, 0.06);
+  --tip-bg: #ffffff;
+  --tip-border: #e2e8f0;
+  --tip-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.2);
+  --tip-text: #0f172a;
+  --sent-pos: #10b981;
+  --sent-neg: #f43f5e;
+  --sent-neu: #94a3b8;
+  --chart-accent: #6366f1;
+  --cur-rgb: 79, 70, 229;
+  --cur-dot: #312e81;
+  --cur-dot-glow: rgba(99, 102, 241, 0.55);
+  --cur-lens: rgba(99, 102, 241, 0.45);
+  --spark-palette: "16,185,129|244,63,94|99,102,241|14,165,233";
+}
+
+/* ---------- Executive (premium formal): warm paper, navy ink, gold accent, serif headings ---------- */
+:root[data-theme="formal"] {
+  color-scheme: light;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+
+  --color-surface: #ffffff;
+  --color-field: #ffffff;
+
+  --color-slate-50: #faf9f6;
+  --color-slate-100: #f1eee7;
+  --color-slate-200: #e2ddd1;
+  --color-slate-300: #cbc4b4;
+  --color-slate-400: #9d9684;
+  --color-slate-500: #6f6a5c;
+  --color-slate-600: #565247;
+  --color-slate-700: #3f3c33;
+  --color-slate-800: #2a2822;
+  --color-slate-900: #17160f;
+
+  --color-indigo-50: #eef3fa;
+  --color-indigo-100: #dde7f5;
+  --color-indigo-200: #bccdea;
+  --color-indigo-300: #8fa9d6;
+  --color-indigo-400: #5f84c0;
+  --color-indigo-500: #3c63a5;
+  --color-indigo-600: #284d8a;
+  --color-indigo-700: #1d3d73;
+  --color-indigo-900: #0f2347;
+
+  --color-violet-50: #fbf6e9;
+  --color-violet-200: #ecd9a4;
+  --color-violet-500: #b8902f;
+  --color-violet-600: #94721f;
+
+  --color-emerald-50: #eef7f2;
+  --color-emerald-200: #bfe0d0;
+  --color-emerald-500: #2f9e74;
+  --color-emerald-600: #25805e;
+  --color-emerald-700: #1d6649;
+
+  --color-rose-50: #fbefef;
+  --color-rose-200: #efc4c4;
+  --color-rose-500: #c4515a;
+  --color-rose-600: #a63d46;
+  --color-rose-700: #8a2f38;
+
+  --color-amber-50: #fbf4e4;
+  --color-amber-400: #d9a441;
+  --color-amber-600: #b07d1e;
+  --color-amber-800: #7a5410;
+
+  --app-bg: #f3f1ec;
+  --bg-glow-1: rgba(30, 58, 95, 0.09);
+  --bg-glow-2: rgba(184, 144, 47, 0.07);
+  --bg-wash: linear-gradient(180deg, #fbfaf7 0%, transparent 380px);
+  --glass-top: #ffffff;
+  --glass-bottom: #fdfcfa;
+  --glass-border: rgba(35, 30, 15, 0.12);
+  --glass-shadow: 0 1px 2px rgba(30, 25, 10, 0.05), 0 10px 24px -16px rgba(20, 35, 70, 0.2);
+  --glass-blur: 0px;
+  --glow-rgb: 40, 77, 138;
+  --brand-from: #1b365d;
+  --brand-to: #2c538f;
+  --scroll-thumb: #cfc8b8;
+  --scroll-edge: #f3f1ec;
+  --selection: rgba(40, 77, 138, 0.18);
+  --focus: #284d8a;
+  --chart-grid: #e4dfd3;
+  --chart-axis: #6f6a5c;
+  --chart-cursor: rgba(40, 77, 138, 0.06);
+  --tip-bg: #ffffff;
+  --tip-border: #d9d3c4;
+  --tip-shadow: 0 12px 28px -12px rgba(30, 25, 10, 0.25);
+  --tip-text: #17160f;
+  --sent-pos: #2f9e74;
+  --sent-neg: #c4515a;
+  --sent-neu: #9c9684;
+  --chart-accent: #284d8a;
+  --cur-rgb: 40, 77, 138;
+  --cur-dot: #1b365d;
+  --cur-dot-glow: rgba(40, 77, 138, 0.5);
+  --cur-lens: rgba(40, 77, 138, 0.4);
+  --spark-palette: "47,158,116|196,81,90|40,77,138|184,144,47";
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-900 antialiased;
+    background-color: var(--app-bg);
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scroll-edge);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Ambient background: two soft colour fields behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 38rem at 88% -8%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(48rem 34rem at -8% 108%, var(--bg-glow-2), transparent 62%),
+    var(--bg-wash);
+}
+
+/* Brand gradient (buttons, logo, avatars) */
+.bg-brand {
+  background-image: linear-gradient(135deg, var(--brand-from) 0%, var(--brand-to) 100%);
+}
+
+/* Panel whose border lights up under the cursor (--mx / --my are set by LiveCursor) */
+.glass {
+  position: relative;
+  border-radius: var(--radius-2xl, 1.25rem);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+}
+:root:not([data-theme="formal"]) .glass {
+  border-radius: 1.25rem;
+}
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.glass::before {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow-rgb), 0.85), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.glass::after {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow-rgb), 0.09), transparent 65%);
+}
+.glass:hover::before,
+.glass:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Live cursor ---------- */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.has-cursor textarea {
+  cursor: text !important;
+}
+html.has-cursor select {
+  cursor: pointer !important;
+}
+
+.cursor-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--cur-dot);
+  box-shadow: 0 0 10px 2px var(--cur-dot-glow);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--cur-rgb), 0.65);
+  box-shadow: 0 0 22px rgba(var(--cur-rgb), 0.28), inset 0 0 14px rgba(var(--cur-rgb), 0.12);
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3), background-color 0.25s, border-color 0.25s, opacity 0.2s;
+}
+.cursor-ring.is-hover {
+  transform: scale(1.65);
+  background: rgba(var(--cur-rgb), 0.14);
+  border-color: rgba(var(--cur-rgb), 0.95);
+}
+.cursor-ring.is-press {
+  transform: scale(0.8);
+}
+/* Spotlight style: the ring becomes one big soft light */
+.cursor-ring[data-variant="spotlight"] {
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border: 0;
+  box-shadow: none;
+  background: radial-gradient(circle closest-side, rgba(var(--cur-rgb), 0.26), rgba(var(--cur-rgb), 0.08) 55%, transparent 100%);
+}
+.cursor-ring[data-variant="spotlight"].is-hover {
+  transform: scale(1.12);
+  background: radial-gradient(circle closest-side, rgba(var(--cur-rgb), 0.36), rgba(var(--cur-rgb), 0.1) 55%, transparent 100%);
+}
+.cursor-ring[data-variant="spotlight"].is-press {
+  transform: scale(0.9);
+}
+.cursor-ring[data-variant="sparks"] {
+  display: none;
+}
+.cursor-dot[data-variant="sparks"] {
+  background: var(--sent-pos);
+  box-shadow: 0 0 12px 3px var(--sent-pos);
+}
+.cursor-lens {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 620px;
+  height: 620px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background-image: radial-gradient(var(--cur-lens) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 0%, transparent 100%);
+}
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-up {
+  animation: fade-in 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pulse {
+    animation: none;
+  }
+  .cursor-lens,
+  .cursor-trail {
+    display: none;
+  }
+}
+
+/* Native dropdown lists: the browser draws them itself, so give them fixed, readable colours per theme.
+   Plain (non-@theme) variables so Tailwind can never tree-shake them away. */
+:root { --opt-bg: #151a33; --opt-fg: #eef0ff; --opt-sel: #2a3166; }
+:root[data-theme="light"] { --opt-bg: #ffffff; --opt-fg: #0f172a; --opt-sel: #e0e7ff; }
+:root[data-theme="formal"] { --opt-bg: #ffffff; --opt-fg: #17160f; --opt-sel: #e8e2d2; }
+
+select { color-scheme: inherit; }
+select option,
+select optgroup {
+  background-color: var(--opt-bg) !important;
+  color: var(--opt-fg) !important;
+}
+select option:checked,
+select option:hover {
+  background-color: var(--opt-sel) !important;
+  color: var(--opt-fg) !important;
+}
+
+/* Sentiment ring: slow continuous rotation (the centre text sits outside, so it stays still) */
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+.ring-spin { animation: ring-spin 24s linear infinite; transform-origin: 50% 50%; }
+.ring-spin:hover { animation-duration: 60s; }
+@media (prefers-reduced-motion: reduce) { .ring-spin { animation: none; } }
