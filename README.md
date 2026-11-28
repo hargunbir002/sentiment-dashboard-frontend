@@ -65,8 +65,6 @@ src/
 
 ## Screenshots
 
-## Screenshots
-
 | Dashboard | Reviews |
 |---|---|
 | ![Dashboard](docs/screenshots/dashboard.png) | ![Reviews](docs/screenshots/reviews.png) |
