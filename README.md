@@ -65,4 +65,12 @@ src/
 
 ## Screenshots
 
-Add screenshots to `docs/screenshots/` and link them here.
+## Screenshots
+
+| Dashboard | Reviews |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Reviews](docs/screenshots/reviews.png) |
+
+| Products |
+|---|
+| ![Products](docs/screenshots/products.png) |
